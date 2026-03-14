@@ -1,0 +1,1 @@
+@keyframes svelte-ta60gp-fade-in{0%{opacity:0}to{opacity:1}}@keyframes svelte-ta60gp-zoom-in-95{0%{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}.animate-in.svelte-ta60gp{animation:svelte-ta60gp-fade-in .2s ease-out,svelte-ta60gp-zoom-in-95 .2s ease-out}

@@ -1,0 +1,1 @@
+import"../chunks/DsnmJJEf.js";import"../chunks/CaRR2uxu.js";import{p as t}from"../chunks/UorLuGvS.js";import{R as i}from"../chunks/CYgJF_JY.js";import"../chunks/B17Q6ahh.js";function n(r,o){throw new i(r,o.toString())}function f(r,o){throw t(o,!1),n(307,"/admin")}export{f as component};

@@ -1,0 +1,464 @@
+{
+  ".svelte-kit/generated/server/internal.js": {
+    "file": "internal.js",
+    "name": "internal",
+    "src": ".svelte-kit/generated/server/internal.js",
+    "isEntry": true,
+    "imports": [
+      "_root.js",
+      "_environment.js",
+      "_internal.js"
+    ]
+  },
+  "_Badge.js": {
+    "file": "chunks/Badge.js",
+    "name": "Badge",
+    "imports": [
+      "_index2.js"
+    ]
+  },
+  "_Button.C6D1xfEN.css": {
+    "file": "_app/immutable/assets/Button.C6D1xfEN.css",
+    "src": "_Button.C6D1xfEN.css"
+  },
+  "_Button.js": {
+    "file": "chunks/Button.js",
+    "name": "Button",
+    "imports": [
+      "_index2.js"
+    ],
+    "css": [
+      "_app/immutable/assets/Button.C6D1xfEN.css"
+    ]
+  },
+  "_ConfirmDialog.js": {
+    "file": "chunks/ConfirmDialog.js",
+    "name": "ConfirmDialog",
+    "imports": [
+      "_index2.js"
+    ]
+  },
+  "_FilterBar.js": {
+    "file": "chunks/FilterBar.js",
+    "name": "FilterBar",
+    "imports": [
+      "_index2.js"
+    ]
+  },
+  "_db.js": {
+    "file": "chunks/db.js",
+    "name": "db"
+  },
+  "_environment.js": {
+    "file": "chunks/environment.js",
+    "name": "environment"
+  },
+  "_exports.js": {
+    "file": "chunks/exports.js",
+    "name": "exports"
+  },
+  "_false.js": {
+    "file": "chunks/false.js",
+    "name": "false"
+  },
+  "_index.js": {
+    "file": "chunks/index.js",
+    "name": "index",
+    "imports": [
+      "_index2.js",
+      "_root.js"
+    ]
+  },
+  "_index2.js": {
+    "file": "chunks/index2.js",
+    "name": "index"
+  },
+  "_internal.js": {
+    "file": "chunks/internal.js",
+    "name": "internal",
+    "imports": [
+      "_root.js",
+      "_environment.js"
+    ]
+  },
+  "_root.js": {
+    "file": "chunks/root.js",
+    "name": "root",
+    "imports": [
+      "_index2.js",
+      "_false.js"
+    ]
+  },
+  "_shared.js": {
+    "file": "chunks/shared.js",
+    "name": "shared",
+    "imports": [
+      "_utils.js"
+    ]
+  },
+  "_state.svelte.js": {
+    "file": "chunks/state.svelte.js",
+    "name": "state.svelte",
+    "imports": [
+      "_index2.js",
+      "_exports.js",
+      "_root.js"
+    ]
+  },
+  "_utils.js": {
+    "file": "chunks/utils.js",
+    "name": "utils"
+  },
+  "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
+    "file": "remote-entry.js",
+    "name": "remote-entry",
+    "src": "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
+    "isEntry": true,
+    "imports": [
+      "_shared.js",
+      "_false.js",
+      "_environment.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte": {
+    "file": "entries/fallbacks/error.svelte.js",
+    "name": "entries/fallbacks/error.svelte",
+    "src": "node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js",
+      "_state.svelte.js",
+      "_exports.js",
+      "_utils.js",
+      "_index.js",
+      "_root.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/index.js": {
+    "file": "index.js",
+    "name": "index",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/index.js",
+    "isEntry": true,
+    "imports": [
+      "_false.js",
+      "_environment.js",
+      "_shared.js",
+      "_exports.js",
+      "_utils.js",
+      "_index.js",
+      "_internal.js"
+    ]
+  },
+  "src/routes/+layout.svelte": {
+    "file": "entries/pages/_layout.svelte.js",
+    "name": "entries/pages/_layout.svelte",
+    "src": "src/routes/+layout.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_layout.C1mxzjLJ.css"
+    ]
+  },
+  "src/routes/+page.svelte": {
+    "file": "entries/pages/_page.svelte.js",
+    "name": "entries/pages/_page.svelte",
+    "src": "src/routes/+page.svelte",
+    "isEntry": true
+  },
+  "src/routes/admin/+page.server.ts": {
+    "file": "entries/pages/admin/_page.server.ts.js",
+    "name": "entries/pages/admin/_page.server.ts",
+    "src": "src/routes/admin/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/+page.svelte": {
+    "file": "entries/pages/admin/_page.svelte.js",
+    "name": "entries/pages/admin/_page.svelte",
+    "src": "src/routes/admin/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js"
+    ]
+  },
+  "src/routes/admin/categories/+page.server.ts": {
+    "file": "entries/pages/admin/categories/_page.server.ts.js",
+    "name": "entries/pages/admin/categories/_page.server.ts",
+    "src": "src/routes/admin/categories/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/categories/+page.svelte": {
+    "file": "entries/pages/admin/categories/_page.svelte.js",
+    "name": "entries/pages/admin/categories/_page.svelte",
+    "src": "src/routes/admin/categories/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js",
+      "_exports.js",
+      "_utils.js",
+      "_root.js",
+      "_state.svelte.js",
+      "_FilterBar.js",
+      "_Button.js",
+      "_Badge.js",
+      "_ConfirmDialog.js"
+    ]
+  },
+  "src/routes/admin/collections/+page.server.ts": {
+    "file": "entries/pages/admin/collections/_page.server.ts.js",
+    "name": "entries/pages/admin/collections/_page.server.ts",
+    "src": "src/routes/admin/collections/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/collections/+page.svelte": {
+    "file": "entries/pages/admin/collections/_page.svelte.js",
+    "name": "entries/pages/admin/collections/_page.svelte",
+    "src": "src/routes/admin/collections/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js",
+      "_FilterBar.js",
+      "_Badge.js",
+      "_Button.js",
+      "_ConfirmDialog.js"
+    ]
+  },
+  "src/routes/admin/customers/+page.server.ts": {
+    "file": "entries/pages/admin/customers/_page.server.ts.js",
+    "name": "entries/pages/admin/customers/_page.server.ts",
+    "src": "src/routes/admin/customers/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/customers/+page.svelte": {
+    "file": "entries/pages/admin/customers/_page.svelte.js",
+    "name": "entries/pages/admin/customers/_page.svelte",
+    "src": "src/routes/admin/customers/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js",
+      "_FilterBar.js",
+      "_Button.js",
+      "_ConfirmDialog.js"
+    ]
+  },
+  "src/routes/admin/customers/[id]/+page.server.ts": {
+    "file": "entries/pages/admin/customers/_id_/_page.server.ts.js",
+    "name": "entries/pages/admin/customers/_id_/_page.server.ts",
+    "src": "src/routes/admin/customers/[id]/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/customers/[id]/+page.svelte": {
+    "file": "entries/pages/admin/customers/_id_/_page.svelte.js",
+    "name": "entries/pages/admin/customers/_id_/_page.svelte",
+    "src": "src/routes/admin/customers/[id]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js"
+    ]
+  },
+  "src/routes/admin/discounts/+page.server.ts": {
+    "file": "entries/pages/admin/discounts/_page.server.ts.js",
+    "name": "entries/pages/admin/discounts/_page.server.ts",
+    "src": "src/routes/admin/discounts/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/discounts/+page.svelte": {
+    "file": "entries/pages/admin/discounts/_page.svelte.js",
+    "name": "entries/pages/admin/discounts/_page.svelte",
+    "src": "src/routes/admin/discounts/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js",
+      "_FilterBar.js",
+      "_Button.js",
+      "_Badge.js",
+      "_ConfirmDialog.js"
+    ]
+  },
+  "src/routes/admin/home-sections/+page.server.ts": {
+    "file": "entries/pages/admin/home-sections/_page.server.ts.js",
+    "name": "entries/pages/admin/home-sections/_page.server.ts",
+    "src": "src/routes/admin/home-sections/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/home-sections/+page.svelte": {
+    "file": "entries/pages/admin/home-sections/_page.svelte.js",
+    "name": "entries/pages/admin/home-sections/_page.svelte",
+    "src": "src/routes/admin/home-sections/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js",
+      "_FilterBar.js",
+      "_Button.js",
+      "_Badge.js",
+      "_ConfirmDialog.js"
+    ]
+  },
+  "src/routes/admin/home-sections/[id]/+page.server.ts": {
+    "file": "entries/pages/admin/home-sections/_id_/_page.server.ts.js",
+    "name": "entries/pages/admin/home-sections/_id_/_page.server.ts",
+    "src": "src/routes/admin/home-sections/[id]/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/home-sections/[id]/+page.svelte": {
+    "file": "entries/pages/admin/home-sections/_id_/_page.svelte.js",
+    "name": "entries/pages/admin/home-sections/_id_/_page.svelte",
+    "src": "src/routes/admin/home-sections/[id]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js",
+      "_Button.js",
+      "_ConfirmDialog.js"
+    ]
+  },
+  "src/routes/admin/orders/+page.server.ts": {
+    "file": "entries/pages/admin/orders/_page.server.ts.js",
+    "name": "entries/pages/admin/orders/_page.server.ts",
+    "src": "src/routes/admin/orders/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/orders/+page.svelte": {
+    "file": "entries/pages/admin/orders/_page.svelte.js",
+    "name": "entries/pages/admin/orders/_page.svelte",
+    "src": "src/routes/admin/orders/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js",
+      "_FilterBar.js",
+      "_Badge.js",
+      "_Button.js"
+    ]
+  },
+  "src/routes/admin/orders/[id]/+page.server.ts": {
+    "file": "entries/pages/admin/orders/_id_/_page.server.ts.js",
+    "name": "entries/pages/admin/orders/_id_/_page.server.ts",
+    "src": "src/routes/admin/orders/[id]/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/orders/[id]/+page.svelte": {
+    "file": "entries/pages/admin/orders/_id_/_page.svelte.js",
+    "name": "entries/pages/admin/orders/_id_/_page.svelte",
+    "src": "src/routes/admin/orders/[id]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js"
+    ]
+  },
+  "src/routes/admin/products/+page.server.ts": {
+    "file": "entries/pages/admin/products/_page.server.ts.js",
+    "name": "entries/pages/admin/products/_page.server.ts",
+    "src": "src/routes/admin/products/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/products/+page.svelte": {
+    "file": "entries/pages/admin/products/_page.svelte.js",
+    "name": "entries/pages/admin/products/_page.svelte",
+    "src": "src/routes/admin/products/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js",
+      "_FilterBar.js",
+      "_Button.js",
+      "_Badge.js",
+      "_ConfirmDialog.js"
+    ]
+  },
+  "src/routes/admin/products/[id]/+page.server.ts": {
+    "file": "entries/pages/admin/products/_id_/_page.server.ts.js",
+    "name": "entries/pages/admin/products/_id_/_page.server.ts",
+    "src": "src/routes/admin/products/[id]/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/products/[id]/+page.svelte": {
+    "file": "entries/pages/admin/products/_id_/_page.svelte.js",
+    "name": "entries/pages/admin/products/_id_/_page.svelte",
+    "src": "src/routes/admin/products/[id]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js"
+    ]
+  },
+  "src/routes/admin/products/new/+page.server.ts": {
+    "file": "entries/pages/admin/products/new/_page.server.ts.js",
+    "name": "entries/pages/admin/products/new/_page.server.ts",
+    "src": "src/routes/admin/products/new/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/products/new/+page.svelte": {
+    "file": "entries/pages/admin/products/new/_page.svelte.js",
+    "name": "entries/pages/admin/products/new/_page.svelte",
+    "src": "src/routes/admin/products/new/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js"
+    ]
+  },
+  "src/routes/admin/reports/+page.server.ts": {
+    "file": "entries/pages/admin/reports/_page.server.ts.js",
+    "name": "entries/pages/admin/reports/_page.server.ts",
+    "src": "src/routes/admin/reports/+page.server.ts",
+    "isEntry": true
+  },
+  "src/routes/admin/reviews/+page.server.ts": {
+    "file": "entries/pages/admin/reviews/_page.server.ts.js",
+    "name": "entries/pages/admin/reviews/_page.server.ts",
+    "src": "src/routes/admin/reviews/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_db.js"
+    ]
+  },
+  "src/routes/admin/reviews/+page.svelte": {
+    "file": "entries/pages/admin/reviews/_page.svelte.js",
+    "name": "entries/pages/admin/reviews/_page.svelte",
+    "src": "src/routes/admin/reviews/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index2.js",
+      "_FilterBar.js",
+      "_Button.js",
+      "_Badge.js",
+      "_ConfirmDialog.js"
+    ]
+  }
+}

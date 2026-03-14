@@ -1,0 +1,534 @@
+# Admin Panel Planlama - Detaylı Sayfa Yapıları
+
+---
+
+## 1. DASHBOARD (/admin)
+
+### Amaç: Genel istatistikler ve hızlı erişim
+
+**İstatistik Kartları (4 adet):**
+- Toplam Sipariş Sayısı + Toplam Tutar (TL)
+- Aktif Ürün Sayısı / Pasif Ürün Sayısı
+- Toplam Müşteri Sayısı
+- Bekleyen Yorum Sayısı (status: PENDING)
+
+**Son Siparişler Tablosu:**
+- Kolonlar: Sipariş No, Müşteri, Tutar, Durum, Tarih
+- Son 10 sipariş
+- "Tümünü Gör" butonu → /admin/orders
+
+**Son 30 Gün En Çok Satan Ürünler:**
+- best_sellers_30d view kullanılacak
+- Kolonlar: Sıra, Ürün Adı, Satılan Adet, Ciro
+- Top 5 ürün
+
+---
+
+## 2. KATEGORİ YÖNETİMİ (/admin/categories)
+
+### Liste Sayfası:
+
+**Tablo Kolonları:**
+| Kolon | Açıklama |
+|-------|----------|
+| Icon | icon_key değeri (Bootstrap Icons key) |
+| Name | Kategori adı |
+| Slab | URL-friendly slug |
+| Display Order | Sıralama numarası |
+| Status | ACTIVE (yeşil) / PASSIVE (kırmızı) |
+| Actions | Düzenle / Sil butonları |
+
+**Özellikler:**
+- Tablo sıralanabilir (display_order, name, status)
+- Arama kutusu: name veya slug ile arama
+- "Yeni Kategori Ekle" butonu
+
+### Ekle/Düzenle Modal:
+
+**Alanlar:**
+| Alan | Tip | Zorunlu | Açıklama |
+|------|-----|---------|----------|
+| Name | text | Evet | Kategori adı |
+| Slug | text | Evet | Otomatik oluşturulabilir (name'den) |
+| Description | textarea | Hayır | Kategori açıklaması |
+| Icon Key | select | Hayır | Bootstrap Icons seçimi |
+| Display Order | number | Hayır | Sıralama (varsayılan: 0) |
+| Status | radio | Evet | ACTIVE / PASSIVE |
+
+**Validasyonlar:**
+- Name: max 191 karakter
+- Slug: unique olmalı, sadece harf/sayı/tire
+- Display Order: 0-999 arası
+
+---
+
+## 3. ÜRÜN YÖNETİMİ (/admin/products)
+
+### Liste Sayfası:
+
+**Tablo Kolonları:**
+| Kolon | Açıklama |
+|-------|----------|
+| Image | Primary medya thumbnail (MAIN tipi, is_primary=1) |
+| Title | Ürün adı |
+| Slug | URL slug |
+| Base Price | Temel fiyat + para birimi |
+| Categories | Ana kategori + varsa diğerleri |
+| Variants | Varyant sayısı (aktif/pasif ayrımı) |
+| Stock | Toplam stok |
+| Status | DRAFT/ACTIVE/ARCHIVED |
+| Badges | is_new (Yeni), is_featured_global (Öne Çıkan) |
+| Actions | Düzenle / Sil |
+
+**Filtreler (Sidebar/Toolbar):**
+- Status: Tümü / DRAFT / ACTIVE / ARCHIVED
+- Kategori: Çoklu seçim
+- Koleksiyon: Çoklu seçim
+- Fiyat Aralığı: min - max
+- Stok Durumu: Stokta / Stokta Yok
+- is_new: Evet/Hayır
+- is_featured: Evet/Hayır
+
+**Arama:** title veya slug ile
+
+### Ekle/Düzenle Sayfası (/admin/products/[id] veya /admin/products/new):
+
+**Tabs Yapısı:**
+
+#### Tab 1: Temel Bilgiler
+| Alan | Tip | Zorunlu | Açıklama |
+|------|-----|---------|----------|
+| Title | text | Evet | Ürün adı (max 255) |
+| Slug | text | Evet | Otomatik oluşturulabilir |
+| Short Description | text | Hayır | Kısa açıklama (max 500) |
+| Description | rich text | Hayır | Tam açıklama (HTML destekli) |
+| Base Price | decimal | Evet | Temel fiyat |
+| Currency Code | select | Evet | TRY, USD, EUR |
+| Badge Label | text | Hayır | Etiket (örn: "Satış", "Yeni") |
+| is_new | checkbox | Hayır | Yeni ürün işareti |
+| is_featured_global | checkbox | Hayır | Global öne çıkan |
+| Status | select | Evet | DRAFT / ACTIVE / ARCHIVED |
+
+#### Tab 2: Kategoriler
+- Mevcut kategoriler listesi (checkbox)
+- "Ana Kategori" seçimi (radio)
+- Çoklu seçim allowed
+
+#### Tab 3: Varyantlar
+**Varyant Listesi:**
+| SKU | Size | Color | Stock | Price Override | Status | Default | Actions |
+|-----|------|-------|-------|---------------|--------|---------|---------|
+
+**Varyant Ekleme Formu:**
+| Alan | Tip | Açıklama |
+|------|-----|----------|
+| SKU | text | Benzersiz stok kodu |
+| Size | select/text | Beden (XS, S, M, L, XL, XXL veya özel) |
+| Color | select/text | Renk |
+| Stock | number | Stok adedi |
+| Price Override | decimal | Fiyat farkı (varsa) |
+| Status | radio | ACTIVE / PASSIVE |
+| is_default | radio | Varsayılan varyant |
+
+#### Tab 4: Medyalar
+**Medya Listesi:**
+| Preview | Type | Alt Text | Primary | Order | Actions |
+|---------|------|----------|---------|-------|---------|
+
+**Medya Ekleme:**
+- URL input veya dosya upload
+- Media Type: MAIN / HOVER / GALLERY / THUMB
+- Alt text
+- is_primary checkbox
+- Display order
+
+#### Tab 5: İndirimler
+- Bu ürüne uygulanan indirimler listesi
+- İndirim ekleme linki → /admin/discounts
+
+---
+
+## 4. KOLEKSİYON YÖNETİMİ (/admin/collections)
+
+### Liste Sayfası:
+
+**Tablo Kolonları:**
+| Kolon | Açıklama |
+|-------|----------|
+| Cover Image | COVER tipi medya |
+| Title | Koleksiyon adı |
+| Slug | URL slug |
+| Accent | gold / bronze / yok |
+| Product Count | Bu koleksiyondaki ürün sayısı |
+| Status | DRAFT / ACTIVE / ARCHIVED |
+| Date Range | start_at - end_at |
+| Actions | Düzenle / Sil |
+
+**Filtreler:**
+- Status
+- Accent
+- Tarih aralığı (start_at, end_at)
+
+### Ekle/Düzenle Sayfası:
+
+**Tabs:**
+
+#### Tab 1: Temel Bilgiler
+| Alan | Tip | Açıklama |
+|------|-----|----------|
+| Title | text | Koleksiyon adı |
+| Slug | text | URL slug |
+| Subtitle | text | Alt başlık |
+| Description | textarea | Açıklama |
+| Hero Text | textarea | Hero bölümü metni |
+| Accent | select | gold / bronze / yok |
+| Status | select | DRAFT / ACTIVE / ARCHIVED |
+| Start Date | datetime | Başlangıç tarihi |
+| End Date | datetime | Bitiş tarihi |
+
+#### Tab 2: Medyalar
+**Medya Tipleri:** HERO, COVER, GALLERY, BANNER
+
+**Her medya için:**
+- URL
+- Alt text
+- Display order
+- is_primary
+
+#### Tab 3: Ürünler
+**Mevcut Ürünler Tablosu:**
+| Product | Image | Display Order | Featured | Featured Order | Actions |
+|---------|-------|---------------|-----------|-----------------|---------|
+
+**Ürün Ekleme:**
+- Ürün arama + seçim
+- Display order belirleme
+- Featured checkbox
+- Featured order (sıralama)
+
+---
+
+## 5. İNDİRİM YÖNETİMİ (/admin/discounts)
+
+### Liste Sayfası:
+
+**Tablo Kolonları:**
+| Kolon | Açıklama |
+|-------|----------|
+| Code | İndirim kodu (varsa) |
+| Title | İndirim adı |
+| Scope | PRODUCT / COLLECTION / GLOBAL |
+| Target | Ürün/Koleksiyon adı (scope'a göre) |
+| Type | PERCENT / FIXED |
+| Value | İndirim değeri (%10, 50 TL vb) |
+| Priority | Öncelik sırası |
+| Active | Aktif/Pasif toggle |
+| Date Range | starts_at - ends_at |
+| Actions | Düzenle / Sil |
+
+**Filtreler:**
+- Scope type
+- Active status
+- Tarih aralığı
+
+### Ekle/Düzenle Formu:
+
+| Alan | Tip | Açıklama |
+|------|-----|----------|
+| Code | text | Opsiyonel (GLOBAL için zorunlu olabilir) |
+| Title | text | İndirim adı |
+| Scope Type | radio | PRODUCT / COLLECTION / GLOBAL |
+| Product | select | Scope=PRODUCT ise |
+| Collection | select | Scope=COLLECTION ise |
+| Discount Type | radio | PERCENT / FIXED |
+| Value | number | İndirim miktarı |
+| Priority | number | Öncelik (yüksek = önce uygulanır) |
+| is_active | checkbox | Aktif mi? |
+| Starts At | datetime | Başlangıç |
+| Ends At | datetime | Bitiş |
+
+**Validasyon:**
+- Code: unique olmalı (varsa)
+- Value: 0-100 (PERCENT için), 0-999999 (FIXED için)
+
+---
+
+## 6. MÜŞTERİ YÖNETİMİ (/admin/customers)
+
+### Liste Sayfası:
+
+**Tablo Kolonları:**
+| Kolon | Açıklama |
+|-------|----------|
+| Full Name | Müşteri tam adı |
+| Email | E-posta adresi |
+| Phone | Telefon |
+| Order Count | Toplam sipariş sayısı |
+| Total Spent | Toplam harcama |
+| Created At | Kayıt tarihi |
+| Actions | Detay / Düzenle / Sil |
+
+**Filtreler:**
+- Arama (name, email, phone)
+- Tarih aralığı (created_at)
+
+### Detay Sayfası (/admin/customers/[id]):
+
+**Bilgi Kartları:**
+
+1. **Müşteri Bilgileri:**
+   - Full name, email, phone
+   - Kayıt tarihi
+
+2. **Sipariş Geçmişi:**
+   | Order # | Status | Total | Date |
+   |---------|--------|-------|------|
+   - Tüm siparişler
+
+3. **Yorumları:**
+   | Product | Rating | Date | Status |
+   |---------|--------|------|--------|
+   - Bu müşterinin yazdığı yorumlar
+
+### Ekle/Düzenle Formu:
+| Alan | Tip |
+|------|-----|
+| Full Name | text |
+| Email | text |
+| Phone | text |
+
+---
+
+## 7. SİPARİŞ YÖNETİMİ (/admin/orders)
+
+### Liste Sayfası:
+
+**Tablo Kolonları:**
+| Kolon | Açıklama |
+|-------|----------|
+| Order Number | Benzersiz sipariş no |
+| Customer | Müşteri adı + email |
+| Items Count | Kalem sayısı |
+| Subtotal | Ara toplam |
+| Discount | İndirim |
+| Shipping | Kargo |
+| Grand Total | Genel toplam |
+| Status | PREPARING (mavi) / SHIPPED (sarı) / DELIVERED (yeşil) / CANCELLED (kırmızı) |
+| Date | created_at |
+| Actions | Detay / Güncelle |
+
+**Filtreler:**
+- Status (çoklu seçim)
+- Tarih aralığı
+- Müşteri arama
+
+### Detay Sayfası (/admin/orders/[id]):
+
+**Bilgi Bölümleri:**
+
+1. **Sipariş Özeti:**
+   - Order number, status, tarih
+
+2. **Müşteri Bilgileri:**
+   - Ad, email, telefon
+
+3. **Teslimat Adresi:**
+   - address_line, district, city
+
+4. **Sipariş Kalemleri:**
+   | Product | Variant | Qty | Unit Price | Total |
+   |---------|---------|-----|------------|-------|
+
+5. **Fiyat Özeti:**
+   - Subtotal, Discount Total, Shipping Total, Grand Total
+
+### Durum Güncelleme:
+- Status dropdown: PREPARING → SHIPPED → DELIVERED / CANCELLED
+- Status değişikliğinde timestamp güncellemesi
+
+---
+
+## 8. YORUM YÖNETİMİ (/admin/reviews)
+
+### Liste Sayfası:
+
+**Tablo Kolonları:**
+| Kolon | Açıklama |
+|-------|----------|
+| Product | Ürün adı (link) |
+| Author | Yazar adı |
+| City | Şehir |
+| Rating | 1-5 yıldız |
+| Verified | Verified purchase işareti |
+| Status | PUBLISHED (yeşil) / HIDDEN (kırmızı) / PENDING (sarı) |
+| Date | created_at |
+| Actions | Düzenle / Sil / Gizle/Göster |
+
+**Filtreler:**
+- Product
+- Status
+- Rating (1-5)
+- Verified
+- Tarih aralığı
+
+### Ekle/Düzenle Form| Alan | Tipu:
+
+ | Açıklama |
+|------|-----|----------|
+| Product | select | Ürün seçimi |
+| Author Name | text | Yazar adı |
+| City | text | Şehir |
+| Rating | number (1-5) | Puanlama |
+| Review Text | textarea | Yorum metni |
+| Verified Purchase | checkbox | Onaylı satın alma |
+| Size Info | select | Beden bilgisi (True to Size vb) |
+| Fit Info | select | Dar/Normal/Bol |
+| Status | radio | PUBLISHED / HIDDEN / PENDING |
+
+**Yorum Medyaları:**
+- Resim/video ekleme (review_media tablosu)
+
+---
+
+## 9. ANA SAYFA YÖNETİMİ (/admin/home-sections)
+
+### Bölüm Listesi (/admin/home-sections):
+
+**Tablo:**
+| Order | Section Key | Type | Title | Status | Actions |
+|-------|-------------|------|-------|--------|---------|
+
+**Yeni Bölüm Ekleme:**
+- section_key: Benzersiz key
+- section_type: HERO_SLIDER / CATEGORY_TABS / FEATURED / BEST_SELLERS / COLLECTION_GRID / BANNER
+- title, subtitle
+- status, display_order
+
+### Bölüm Düzenleme (/admin/home-sections/[id]):
+
+**Tab 1: Ayarlar**
+| Alan | Tip |
+|------|-----|
+| Section Key | text |
+| Section Type | select (readonly düzenlemekte) |
+| Title | text |
+| Subtitle | text |
+| Display Order | number |
+| Status | ACTIVE/PASSIVE |
+| Config JSON | JSON editor |
+| Starts At | datetime |
+| Ends At | datetime |
+
+**Tab 2: Öğeler (home_section_items)**
+
+**Öğe Listesi:**
+| Order | Type | Reference | Title | Badge | Status | Actions |
+|-------|------|-----------|-------|-------|--------|---------|
+
+**Öğe Ekleme Formu:**
+| Alan | Tip | Açıklama |
+|------|-----|----------|
+| Item Type | select | SLIDE, LINK, PRODUCT, COLLECTION, CATEGORY, BANNER |
+| Reference ID | select/dynamic | Type'a göre: product_id, collection_id, category_id |
+| Title | text | Başlık |
+| Subtitle | text | Alt başlık |
+| Description | textarea | Açıklama |
+| Image URL | text/file | Resim |
+| CTA Label | text | Buton metni |
+| CTA URL | text | Buton linki |
+| Badge Label | text | Etiket |
+| Display Order | number | Sıralama |
+| Status | ACTIVE/PASSIVE |
+| Config JSON | JSON | Ekstra ayarlar |
+
+---
+
+## 10. RAPORLAR (/admin/reports)
+
+### 10.1 En Çok Satan Ürünler
+
+**View Kullanımı:** best_sellers_30d
+
+**Tablo:**
+| Rank | Product | SKU (varsa) | Sold Qty | Revenue |
+|------|---------|-------------|----------|---------|
+
+**Filtreler:**
+- Tarih aralığı (30 gün, 90 gün, özel)
+- Ürün bazlı
+
+### 10.2 Sipariş Raporları
+
+**Özet Kartları:**
+- Toplam sipariş sayısı
+- Toplam ciro
+- Ortalama sipariş tutarı
+- İptal oranı
+
+**Grafik:**
+- Günlük/haftalık/aylık satış grafiği
+
+**Tablo:**
+| Period | Order Count | Revenue | Avg Order |
+|--------|-------------|---------|-----------|
+
+### 10.3 Ürün Bazlı Rapor
+
+**Tablo:**
+| Product | Sold Qty | Revenue | Avg Price | Review Count | Avg Rating |
+|---------|----------|---------|-----------|--------------|------------|
+
+---
+
+## ORTAK BİLEŞENLER
+
+### Sidebar Navigation:
+```
+Dashboard
+├── İstatistik
+Siparişler
+├── Sipariş Listesi
+├── Sipariş Detay
+Ürünler
+├── Ürün Listesi
+├── Ürün Ekle/Düzenle
+├── Kategoriler
+├── Koleksiyonlar
+├── İndirimler
+Müşteriler
+├── Müşteri Listesi
+├── Müşteri Detay
+İçerik
+├── Yorumlar
+├── Ana Sayfa Bölümleri
+Raporlar
+├── Satış Raporları
+├── En Çok Satanlar
+```
+
+### Ortak Özellikler:
+- **Tüm listelerde:** Pagination (20/50/100 satır)
+- **Tüm tablolarda:** Sıralama (tıklama ile)
+- **Tüm formlarda:** Loading state, error handling
+- **Silme işlemlerinde:** Confirmation modal
+- **Tarih alanlarında:** Date picker
+- **JSON alanlarında:** Syntax highlighting + validation
+
+---
+
+## TEKNOLOJİ ÖNERİSİ
+
+**Backend:**
+- Node.js + Express veya Laravel
+- Database: MySQL (mevcut db.sql)
+- ORM: Prisma veya Sequelize
+
+**Frontend:**
+- React + TypeScript veya Next.js
+- UI: Tailwind CSS + shadcn/ui benzeri bileşenler
+- State: React Query veya SWR
+
+**API Yapısı:**
+- RESTful API
+- CRUD endpoint'leri her tablo için
+- Filtreleme ve sıralama query params ile

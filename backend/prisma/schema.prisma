@@ -1,0 +1,403 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CollectionStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum AccentType {
+  gold
+  bronze
+}
+
+enum ActivePassive {
+  ACTIVE
+  PASSIVE
+}
+
+enum ProductMediaType {
+  MAIN
+  HOVER
+  GALLERY
+  THUMB
+}
+
+enum CollectionMediaType {
+  HERO
+  COVER
+  GALLERY
+  BANNER
+}
+
+enum DiscountScopeType {
+  PRODUCT
+  COLLECTION
+  GLOBAL
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+}
+
+enum OrderStatus {
+  PREPARING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum ReviewStatus {
+  PUBLISHED
+  HIDDEN
+  PENDING
+}
+
+enum HomeSectionType {
+  HERO_SLIDER
+  CATEGORY_TABS
+  FEATURED
+  BEST_SELLERS
+  COLLECTION_GRID
+  BANNER
+}
+
+enum HomeSectionItemType {
+  SLIDE
+  LINK
+  PRODUCT
+  COLLECTION
+  CATEGORY
+  BANNER
+}
+
+model Collection {
+  id          String            @id @default(uuid()) @db.Uuid
+  slug        String            @unique @db.VarChar(191)
+  title       String            @db.VarChar(255)
+  subtitle    String?           @db.VarChar(255)
+  description String?
+  heroText    String?           @map("hero_text")
+  status      CollectionStatus  @default(ACTIVE)
+  accent      AccentType?
+  startAt     DateTime?         @map("start_at")
+  endAt       DateTime?         @map("end_at")
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+
+  media       CollectionMedia[]
+  products    CollectionProduct[]
+  discounts   Discount[]
+  sectionItems HomeSectionItem[]
+
+  @@index([status], map: "idx_collections_status")
+  @@map("collections")
+}
+
+model CollectionMedia {
+  id           String              @id @default(uuid()) @db.Uuid
+  collectionId String              @map("collection_id") @db.Uuid
+  mediaType    CollectionMediaType @map("media_type")
+  url          String
+  altText      String?             @map("alt_text") @db.VarChar(255)
+  isPrimary    Boolean             @default(false) @map("is_primary")
+  displayOrder Int                 @default(0) @map("display_order")
+  createdAt    DateTime            @default(now()) @map("created_at")
+
+  collection   Collection          @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@index([collectionId, mediaType, displayOrder], map: "idx_collection_media_collection_order")
+  @@map("collection_media")
+}
+
+model Category {
+  id           String            @id @default(uuid()) @db.Uuid
+  slug         String            @unique @db.VarChar(191)
+  name         String            @db.VarChar(191)
+  description  String?
+  iconKey      String?           @map("icon_key") @db.VarChar(80)
+  status       ActivePassive     @default(ACTIVE)
+  displayOrder Int               @default(0) @map("display_order")
+  createdAt    DateTime          @default(now()) @map("created_at")
+  updatedAt    DateTime          @updatedAt @map("updated_at")
+
+  products     ProductCategory[]
+  sectionItems HomeSectionItem[]
+
+  @@index([status, displayOrder], map: "idx_categories_status_order")
+  @@map("categories")
+}
+
+model Product {
+  id               String              @id @default(uuid()) @db.Uuid
+  slug             String              @unique @db.VarChar(191)
+  title            String              @db.VarChar(255)
+  shortDescription String?             @map("short_description") @db.VarChar(500)
+  description      String?
+  status           CollectionStatus    @default(ACTIVE)
+  basePrice        Decimal             @map("base_price") @db.Decimal(12, 2)
+  currencyCode     String              @default("TRY") @map("currency_code") @db.Char(3)
+  ratingAvg        Decimal             @default(0) @map("rating_avg") @db.Decimal(3, 2)
+  reviewCount      Int                 @default(0) @map("review_count")
+  badgeLabel       String?             @map("badge_label") @db.VarChar(120)
+  isNew            Boolean             @default(false) @map("is_new")
+  isFeaturedGlobal Boolean             @default(false) @map("is_featured_global")
+  createdAt        DateTime            @default(now()) @map("created_at")
+  updatedAt        DateTime            @updatedAt @map("updated_at")
+
+  media            ProductMedia[]
+  categories       ProductCategory[]
+  collections      CollectionProduct[]
+  variants         ProductVariant[]
+  discounts        Discount[]
+  orderItems       OrderItem[]
+  reviews          Review[]
+  sectionItems     HomeSectionItem[]
+
+  @@index([status], map: "idx_products_status")
+  @@index([isNew, isFeaturedGlobal], map: "idx_products_new_featured")
+  @@map("products")
+}
+
+model ProductMedia {
+  id           String            @id @default(uuid()) @db.Uuid
+  productId    String            @map("product_id") @db.Uuid
+  mediaType    ProductMediaType  @map("media_type")
+  url          String
+  altText      String?           @map("alt_text") @db.VarChar(255)
+  isPrimary    Boolean           @default(false) @map("is_primary")
+  displayOrder Int               @default(0) @map("display_order")
+  createdAt    DateTime          @default(now()) @map("created_at")
+
+  product      Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, mediaType, displayOrder], map: "idx_product_media_product_order")
+  @@map("product_media")
+}
+
+model ProductCategory {
+  productId  String   @map("product_id") @db.Uuid
+  categoryId String   @map("category_id") @db.Uuid
+  isPrimary  Boolean  @default(false) @map("is_primary")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@id([productId, categoryId])
+  @@index([categoryId], map: "idx_product_categories_category")
+  @@map("product_categories")
+}
+
+model CollectionProduct {
+  collectionId String   @map("collection_id") @db.Uuid
+  productId    String   @map("product_id") @db.Uuid
+  displayOrder Int      @default(0) @map("display_order")
+  isFeatured   Boolean  @default(false) @map("is_featured")
+  featuredOrder Int?    @map("featured_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, productId])
+  @@index([collectionId, isFeatured, featuredOrder], map: "idx_collection_products_featured")
+  @@map("collection_products")
+}
+
+model ProductVariant {
+  id           String          @id @default(uuid()) @db.Uuid
+  productId    String          @map("product_id") @db.Uuid
+  sku          String          @unique @db.VarChar(191)
+  size         String?         @db.VarChar(32)
+  color        String?         @db.VarChar(80)
+  stock        Int             @default(0)
+  priceOverride Decimal?       @map("price_override") @db.Decimal(12, 2)
+  status       ActivePassive   @default(ACTIVE)
+  isDefault    Boolean         @default(false) @map("is_default")
+  createdAt    DateTime        @default(now()) @map("created_at")
+  updatedAt    DateTime        @updatedAt @map("updated_at")
+
+  product      Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems   OrderItem[]
+
+  @@index([productId], map: "idx_product_variants_product")
+  @@index([stock], map: "idx_product_variants_stock")
+  @@map("product_variants")
+}
+
+model Discount {
+  id           String            @id @default(uuid()) @db.Uuid
+  code         String?           @unique @db.VarChar(80)
+  title        String            @db.VarChar(255)
+  scopeType    DiscountScopeType @map("scope_type")
+  productId    String?           @map("product_id") @db.Uuid
+  collectionId String?           @map("collection_id") @db.Uuid
+  discountType DiscountType      @map("discount_type")
+  value        Decimal           @db.Decimal(12, 2)
+  priority     Int               @default(0)
+  isActive     Boolean           @default(true) @map("is_active")
+  startsAt     DateTime?         @map("starts_at")
+  endsAt       DateTime?         @map("ends_at")
+  createdAt    DateTime          @default(now()) @map("created_at")
+  updatedAt    DateTime          @updatedAt @map("updated_at")
+
+  product      Product?          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  collection   Collection?       @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@index([scopeType, isActive, priority], map: "idx_discounts_scope_active")
+  @@index([startsAt, endsAt], map: "idx_discounts_time")
+  @@map("discounts")
+}
+
+model Customer {
+  id         String   @id @default(uuid()) @db.Uuid
+  fullName   String   @map("full_name") @db.VarChar(255)
+  email      String   @unique @db.VarChar(191)
+  phone      String?  @db.VarChar(40)
+  password   String?  @db.VarChar(255)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  orders     Order[]
+  reviews    Review[]
+
+  @@map("customers")
+}
+
+model Order {
+  id            String      @id @default(uuid()) @db.Uuid
+  orderNumber   String      @unique @map("order_number") @db.VarChar(80)
+  customerId    String?     @map("customer_id") @db.Uuid
+  status        OrderStatus @default(PREPARING)
+  currencyCode  String      @default("TRY") @map("currency_code") @db.Char(3)
+  subtotal      Decimal     @db.Decimal(12, 2)
+  discountTotal Decimal     @default(0) @map("discount_total") @db.Decimal(12, 2)
+  shippingTotal Decimal     @default(0) @map("shipping_total") @db.Decimal(12, 2)
+  grandTotal    Decimal     @map("grand_total") @db.Decimal(12, 2)
+  addressLine   String?     @map("address_line") @db.VarChar(255)
+  district      String?     @db.VarChar(120)
+  city          String?     @db.VarChar(120)
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  customer      Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  items         OrderItem[]
+
+  @@index([createdAt, status], map: "idx_orders_created_status")
+  @@map("orders")
+}
+
+model OrderItem {
+  id         String         @id @default(uuid()) @db.Uuid
+  orderId    String         @map("order_id") @db.Uuid
+  productId  String         @map("product_id") @db.Uuid
+  variantId  String?        @map("variant_id") @db.Uuid
+  quantity   Int
+  unitPrice  Decimal        @map("unit_price") @db.Decimal(12, 2)
+  lineTotal  Decimal        @map("line_total") @db.Decimal(12, 2)
+  createdAt  DateTime       @default(now()) @map("created_at")
+
+  order      Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product    Product        @relation(fields: [productId], references: [id], onDelete: Restrict)
+  variant    ProductVariant?@relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([orderId], map: "idx_order_items_order")
+  @@index([productId, variantId], map: "idx_order_items_product_variant")
+  @@map("order_items")
+}
+
+model Review {
+  id               String       @id @default(uuid()) @db.Uuid
+  productId        String       @map("product_id") @db.Uuid
+  customerId       String?      @map("customer_id") @db.Uuid
+  authorName       String       @map("author_name") @db.VarChar(191)
+  city             String?      @db.VarChar(120)
+  rating           Int          @db.SmallInt
+  reviewText       String       @map("review_text")
+  verifiedPurchase Boolean      @default(false) @map("verified_purchase")
+  sizeInfo         String?      @map("size_info") @db.VarChar(32)
+  fitInfo          String?      @map("fit_info") @db.VarChar(80)
+  status           ReviewStatus @default(PUBLISHED)
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  product          Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customer         Customer?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  media            ReviewMedia[]
+
+  @@index([productId, createdAt], map: "idx_reviews_product_created")
+  @@index([verifiedPurchase, rating], map: "idx_reviews_verified_rating")
+  @@map("reviews")
+}
+
+model ReviewMedia {
+  id           String    @id @default(uuid()) @db.Uuid
+  reviewId     String    @map("review_id") @db.Uuid
+  url          String
+  altText      String?   @map("alt_text") @db.VarChar(255)
+  displayOrder Int       @default(0) @map("display_order")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  review       Review    @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@index([reviewId, displayOrder], map: "idx_review_media_review_order")
+  @@map("review_media")
+}
+
+model HomeSection {
+  id           String            @id @default(uuid()) @db.Uuid
+  sectionKey   String            @unique @map("section_key") @db.VarChar(120)
+  sectionType  HomeSectionType   @map("section_type")
+  title        String?           @db.VarChar(255)
+  subtitle     String?           @db.VarChar(255)
+  status       ActivePassive     @default(ACTIVE)
+  displayOrder Int               @default(0) @map("display_order")
+  configJson   Json              @map("config_json")
+  startsAt     DateTime?         @map("starts_at")
+  endsAt       DateTime?         @map("ends_at")
+  createdAt    DateTime          @default(now()) @map("created_at")
+  updatedAt    DateTime          @updatedAt @map("updated_at")
+
+  items        HomeSectionItem[]
+
+  @@index([status, displayOrder], map: "idx_home_sections_order")
+  @@map("home_sections")
+}
+
+model HomeSectionItem {
+  id              String              @id @default(uuid()) @db.Uuid
+  sectionId       String              @map("section_id") @db.Uuid
+  itemType        HomeSectionItemType @map("item_type")
+  refProductId    String?             @map("ref_product_id") @db.Uuid
+  refCollectionId String?             @map("ref_collection_id") @db.Uuid
+  refCategoryId   String?             @map("ref_category_id") @db.Uuid
+  title           String?             @db.VarChar(255)
+  subtitle        String?             @db.VarChar(255)
+  description     String?
+  imageUrl        String?             @map("image_url")
+  ctaLabel        String?             @map("cta_label") @db.VarChar(120)
+  ctaUrl          String?             @map("cta_url") @db.VarChar(255)
+  badgeLabel      String?             @map("badge_label") @db.VarChar(120)
+  displayOrder    Int                 @default(0) @map("display_order")
+  status          ActivePassive       @default(ACTIVE)
+  configJson      Json                @map("config_json")
+  createdAt       DateTime            @default(now()) @map("created_at")
+  updatedAt       DateTime            @updatedAt @map("updated_at")
+
+  section         HomeSection         @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  product         Product?            @relation(fields: [refProductId], references: [id], onDelete: SetNull)
+  collection      Collection?         @relation(fields: [refCollectionId], references: [id], onDelete: SetNull)
+  category        Category?           @relation(fields: [refCategoryId], references: [id], onDelete: SetNull)
+
+  @@index([sectionId, status, displayOrder], map: "idx_home_section_items_order")
+  @@map("home_section_items")
+}

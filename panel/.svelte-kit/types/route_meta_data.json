@@ -1,0 +1,48 @@
+{
+	"/": [],
+	"/admin": [
+		"src/routes/admin/+page.server.ts"
+	],
+	"/admin/categories": [
+		"src/routes/admin/categories/+page.server.ts"
+	],
+	"/admin/collections": [
+		"src/routes/admin/collections/+page.server.ts"
+	],
+	"/admin/customers": [
+		"src/routes/admin/customers/+page.server.ts"
+	],
+	"/admin/customers/[id]": [
+		"src/routes/admin/customers/[id]/+page.server.ts"
+	],
+	"/admin/discounts": [
+		"src/routes/admin/discounts/+page.server.ts"
+	],
+	"/admin/home-sections": [
+		"src/routes/admin/home-sections/+page.server.ts"
+	],
+	"/admin/home-sections/[id]": [
+		"src/routes/admin/home-sections/[id]/+page.server.ts"
+	],
+	"/admin/orders": [
+		"src/routes/admin/orders/+page.server.ts"
+	],
+	"/admin/orders/[id]": [
+		"src/routes/admin/orders/[id]/+page.server.ts"
+	],
+	"/admin/products": [
+		"src/routes/admin/products/+page.server.ts"
+	],
+	"/admin/products/new": [
+		"src/routes/admin/products/new/+page.server.ts"
+	],
+	"/admin/products/[id]": [
+		"src/routes/admin/products/[id]/+page.server.ts"
+	],
+	"/admin/reports": [
+		"src/routes/admin/reports/+page.server.ts"
+	],
+	"/admin/reviews": [
+		"src/routes/admin/reviews/+page.server.ts"
+	]
+}
